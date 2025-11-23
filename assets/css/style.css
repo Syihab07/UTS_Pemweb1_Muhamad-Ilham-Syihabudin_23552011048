@@ -1,0 +1,655 @@
+/* 
+  style.css - File CSS utama untuk styling website Student Cultural Day
+  Berisi custom styling untuk semua halaman
+*/
+
+/* ========== GENERAL STYLES ========== */
+:root {
+    --primary-color: #e74c3c;
+    --secondary-color: #3498db;
+    --dark-color: #2c3e50;
+    --light-color: #ecf0f1;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* ========== NAVBAR STYLES ========== */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.navbar-nav .nav-link {
+    margin: 0 5px;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--primary-color) !important;
+    transform: translateY(-2px);
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+/* ========== HERO SECTION ========== */
+.hero-section {
+    height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('../images/final-event.JPG') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: white;
+    text-align: center;
+    background-attachment: fixed; /* Efek parallax */
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-date {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+/* Animasi untuk hero */
+.animate-fade-in {
+    animation: fadeIn 1s ease-in;
+}
+
+.animate-fade-in-delay {
+    animation: fadeIn 1s ease-in 0.3s backwards;
+}
+
+.animate-fade-in-delay-2 {
+    animation: fadeIn 1s ease-in 0.6s backwards;
+}
+
+.animate-fade-in-delay-3 {
+    animation: fadeIn 1s ease-in 0.9s backwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== COUNTDOWN TIMER ========== */
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.countdown-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 10px;
+    min-width: 120px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.countdown-number {
+    display: block;
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.countdown-label {
+    display: block;
+    font-size: 1rem;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+}
+
+/* ========== HIGHLIGHT SECTION ========== */
+.highlight-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.highlight-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.highlight-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* ========== PAGE HEADER ========== */
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 4rem 0;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* ========== PROGRAM/GALLERY CARDS ========== */
+.program-card{
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.program-card:hover, .gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.program-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* ========== GALLERY CARD INFO STYLE (NO IMAGE PREVIEW) ========== */
+
+.gallery-section {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+/* Gallery item wrapper */
+.gallery-item {
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.6s ease;
+}
+
+/* Card Info - Tanpa gambar preview */
+.gallery-card-info {
+    background: white;
+    border-radius: 15px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background pattern subtle */
+.gallery-card-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(231, 76, 60, 0.05) 0%, rgba(52, 152, 219, 0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Hover effect */
+.gallery-card-info:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.gallery-card-info:hover::before {
+    opacity: 1;
+}
+
+/* Icon di card */
+.card-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: all 0.4s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.card-icon i {
+    font-size: 2.5rem;
+    color: white;
+}
+
+.gallery-card-info:hover .card-icon {
+    transform: scale(1.15) rotate(10deg);
+    box-shadow: 0 10px 30px rgba(231, 76, 60, 0.4);
+}
+
+/* Card title */
+.gallery-card-info .card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 0.8rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Card description */
+.gallery-card-info .card-description {
+    font-size: 0.95rem;
+    color: #7f8c8d;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+}
+
+/* Card action button */
+.gallery-card-info .card-action {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1.5rem;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.gallery-card-info:hover .card-action {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+}
+
+/* Animation untuk card saat muncul */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== MODAL STYLING ========== */
+
+.modal-content {
+    background: #1a1a1a;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    border-bottom: none;
+    padding: 1.5rem 2rem;
+}
+
+.modal-title {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.btn-close-white {
+    filter: brightness(0) invert(1);
+}
+
+.modal-body {
+    padding: 0;
+    background: #000;
+}
+
+.modal-body img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Backdrop modal lebih gelap */
+.modal-backdrop.show {
+    opacity: 0.8;
+}
+
+/* ========== FILTER BUTTONS ========== */
+
+.gallery-filter {
+    margin: 0.35rem;
+    border-radius: 25px;
+    padding: 0.7rem 2rem;
+    transition: all 0.3s ease;
+    border: 2px solid #e74c3c;
+    background: white;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.gallery-filter.active {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    border-color: #e74c3c;
+    box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);
+    transform: translateY(-2px);
+}
+
+.gallery-filter:hover {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);
+}
+
+/* ========== SCHEDULE SECTION ========== */
+.schedule-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+}
+
+.schedule-time {
+    font-weight: bold;
+    color: var(--primary-color);
+    min-width: 150px;
+}
+
+.schedule-detail h5 {
+    margin-bottom: 0.5rem;
+}
+
+/* ========== CONTACT & REGISTRATION FORM ========== */
+.contact-info, .contact-form-wrapper {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.info-item {
+    display: flex;
+    gap: 1rem;
+}
+
+.info-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+/* Form Styling */
+.form-control, .form-select {
+    border-radius: 8px;
+    padding: 0.75rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(231, 76, 60, 0.25);
+}
+
+/* ========== FOOTER STYLES ========== */
+.footer {
+    margin-top: 3rem;
+}
+
+.footer-links a, .footer-contact, .footer-info {
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color) !important;
+    padding-left: 5px;
+}
+
+/* ========== BACK TO TOP BUTTON ========== */
+.btn-floating {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-floating:hover {
+    transform: translateY(-5px);
+}
+
+/* ========== FILTER BUTTONS ========== */
+.filter-btn, .gallery-filter {
+    margin: 0.25rem;
+    border-radius: 20px;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active, .gallery-filter.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* ========== VISION & MISSION BOXES ========== */
+.vision-box, .mission-box {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* ========== CTA SECTION ========== */
+.cta-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+/* ========== RESPONSIVE STYLES ========== */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .countdown-item {
+        min-width: 80px;
+    }
+    
+    .countdown-number {
+        font-size: 2rem;
+    }
+    
+    .schedule-item {
+        flex-direction: column;
+    }
+    
+    .schedule-time {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* ========== MODAL SYARAT DAN KETENTUAN FIX ========== */
+
+/* Modal content background putih */
+#termsModal .modal-content {
+    background: #ffffff !important;
+    color: #333 !important;
+}
+
+/* Modal header */
+#termsModal .modal-header {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    border-bottom: none;
+}
+
+/* Modal title */
+#termsModal .modal-title {
+    color: white !important;
+}
+
+/* Modal body */
+#termsModal .modal-body {
+    background: white !important;
+    color: #333 !important;
+    padding: 2rem;
+}
+
+/* Heading di dalam modal */
+#termsModal .modal-body h6,
+#termsModal .modal-body h5,
+#termsModal .modal-body h4 {
+    color: #2c3e50 !important;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* List (ol, ul) */
+#termsModal .modal-body ol,
+#termsModal .modal-body ul {
+    color: #555 !important;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+#termsModal .modal-body ol li,
+#termsModal .modal-body ul li {
+    margin-bottom: 0.8rem;
+    color: #555 !important;
+}
+
+/* Paragraf */
+#termsModal .modal-body p {
+    color: #555 !important;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+/* Modal footer */
+#termsModal .modal-footer {
+    background: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+}
+
+/* Button close */
+#termsModal .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+/* Button tutup */
+#termsModal .btn-secondary {
+    background: #6c757d;
+    border-color: #6c757d;
+}
+
+#termsModal .btn-secondary:hover {
+    background: #5a6268;
+    border-color: #545b62;
+}
